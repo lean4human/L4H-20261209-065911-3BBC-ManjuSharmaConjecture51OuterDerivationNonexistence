@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-065911-3BBC-ManjuSharmaConjecture51OuterDerivationNonexistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A $(\\sigma,\\tau)$-derivation is a $\\mathbb Z$-linear map $D:O\\to O$ satisfying\n$$\nD(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad (x,y\\in O).\n$$\nIt is inner if there is a single $\\gamma\\in O$ such that $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for all $x\\in O$. A derivation that is not inner represents a nonzero class in the quotient of all twisted derivations by the inner derivations.\n\nFor every choice satisfying the assumptions, must every twisted derivation be inner whenever neither of the following conditions holds?\n\n(i) $1\\leq e_1\\leq r-1$ and $e_2\\geq 1$, or (ii) $e_1\\geq r$ and $e_2=0$.",
+          "title": "Manju–Sharma Conjecture 5.1(iii) on nonexistence of nonzero outer twisted derivations",
+          "value": "This identifies the remaining cyclotomic twists for which the quotient by inner derivations must be trivial."
+        },
+        "zh": {
+          "statement": "$(\\sigma,\\tau)$-导子是满足下式的 $\\mathbb Z$-线性映射 $D:O\\to O$：\n$$\nD(xy)=D(x)\\tau(y)+\\sigma(x)D(y)\\qquad (x,y\\in O).\n$$\n若存在同一个 $\\gamma\\in O$，使得对所有 $x\\in O$ 都有 $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$，则称 $D$ 为内导子。非内导子在全体扭导子模对内导子子模的商中代表非零类。\n\n对每一组满足上述假设的参数，如果以下两个条件均不成立，是否每个扭导子都是内导子？\n\n（i）$1\\leq e_1\\leq r-1$ 且 $e_2\\geq 1$，或（ii）$e_1\\geq r$ 且 $e_2=0$。",
+          "title": "Manju–Sharma 猜想 5.1(iii) 中非零外扭导子的非存在性",
+          "value": "这一分支要求对其余分圆情形证明外导子商模平凡。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "§5.1, Conjecture 5.1(iii), p. 30, “In all other cases, D is always inner.”",
+        "path": "README.md",
+        "prior_credit": "Manju and Sharma proposed this assertion. Their Corollary 3.7 gives the construction of twisted derivations in cyclotomic integer rings from the value on a primitive root and the resulting power formulas. Lemma 2.12 characterizes innerness using an integral multiplier on the generator. Remark 2.6 identifies non-inner derivations with representatives of nonzero outer classes.",
+        "revision": "6e599808053a25253d3a50df3bce3a13c456f77e",
+        "sha256": "4143328135a04c42568dee7ad0da903e2438bb16cd700f776950945b31df19bc"
+      },
+      "state": "preparing",
+      "target_digest": "1d86bed339f0b06c4060d6f2bcf8a46ffdbc126b7248aa9db44cb455fbfe18fe"
+    }
+  }
 }
