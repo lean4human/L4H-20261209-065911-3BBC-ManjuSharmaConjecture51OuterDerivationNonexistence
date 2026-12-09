@@ -24,6 +24,30 @@
           "value": "这一分支要求对其余分圆情形证明外导子商模平凡。"
         }
       },
+      "review": {
+        "boundary_cases": "At r=1 the remaining branch is empty because all legal pairs have e₁≥r and e₂=0. For any r, 0<v−u<n excludes e₁≥r and e₂≥1, and evenness gives e₁≥1.",
+        "correspondence": {
+          "conclusion": "Every twisted derivation admits one multiplier in the integer ring that represents it on every input. By Definition 2.1 and Remark 2.6, the outer quotient then has only its zero class.",
+          "correspondence": "The integral power basis realizes the paper's integer ring in each field model. The positive factorization enforces the order on representatives, the Lean negated disjunction denotes exactly the remaining cases, and the universal implication expresses equality with the inner submodule.",
+          "definitions": "The field is ℚ(ζ) and its full integer ring is ℤ[ζ]. A twisted derivation is integer-linear and satisfies the given Leibniz law. Innerness is witnessed by a common integral multiplier.",
+          "hypotheses": "For every r≥1 and odd prime p, take a primitive root of order 2^r p and distinct integer-algebra endomorphisms represented by ordered reduced residues u<v. The difference has the specified exact factorization and is outside both printed existence branches.",
+          "reviewer": "site-review-oG4h2e5EV_TTaBnlbSTQXw-ufAU4safr32cG6REnnl8",
+          "scope": "The target is the stand-alone assertion of Conjecture 5.1(iii). It coincides with the third conjunct of Conjecture 4.2. The strict inclusion assertions of 5.1(i) and (ii) have their own published target.",
+          "source_statement": "ArXiv:2412.03507v2, §5.1, printed page 30, Conjecture 5.1(iii), using §4 and the hypotheses of Conjecture 4.1 on page 12 and Definition 2.1 on page 3."
+        },
+        "dependencies": "Definition 2.1, Remark 2.6, Lemma 2.12, Corollary 3.7 and §§4–5 of the fixed preprint support the reading. Mathlib supplies the cyclotomic extension, primitive root and ring of integers, together with a power basis of that ring.",
+        "domains": "Natural parameters for the root order, reduced residue representatives and valuations, a cyclotomic field over ℚ, the full ring of integers, ℤ-algebra endomorphisms and ℤ-linear maps.",
+        "evidence": {
+          "audit_sha256": "ef21d518804807e2aaef640f8661feffd9453affdb5fdbd91c3feb015a317aea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0bc1e0eb80ffcf481e4fbee9f92e6376748af3dd301637ddd9f7f6de0178d66"
+        },
+        "nonvacuity": "Take n=12, u=5 and v=7. The induced endomorphisms are distinct, and e₁=1, e₂=0 and m=1 satisfy the branch (iii) conditions. Both the zero derivation and the nonzero twist difference are examples in the quantified domain.",
+        "preparer": "site-publication-6e599808053a25253d3a50df3bce3a13c456f77e",
+        "reviewer": "site-review-oG4h2e5EV_TTaBnlbSTQXw-ufAU4safr32cG6REnnl8",
+        "source_sha256": "4143328135a04c42568dee7ad0da903e2438bb16cd700f776950945b31df19bc",
+        "target_digest": "1d86bed339f0b06c4060d6f2bcf8a46ffdbc126b7248aa9db44cb455fbfe18fe"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "6e599808053a25253d3a50df3bce3a13c456f77e",
         "sha256": "4143328135a04c42568dee7ad0da903e2438bb16cd700f776950945b31df19bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d86bed339f0b06c4060d6f2bcf8a46ffdbc126b7248aa9db44cb455fbfe18fe"
     }
   }
