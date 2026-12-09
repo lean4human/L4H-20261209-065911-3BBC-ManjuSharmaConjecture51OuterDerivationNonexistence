@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest root order is n=6 for r=1 and p=3. It remains in the ambient domain even though (iii) has no admissible exponent pair for r=1.",
+      "clause": "cyclotomic-integer-ring",
+      "conclusion": "The twists, derivations and integral multipliers all live on the ring of integers of the same field, as in §§4 and 5.1.",
+      "definitions": "The singleton cyclotomic extension and the root of exact order n present ℚ(ζ). Mathlib's integral power basis with generator hζ.toInteger realizes the full integer ring as ℤ[ζ].",
+      "dependencies": "Section 4 identifies O_K with ℤ[ζ]. The pinned Mathlib cyclotomic integer-ring construction and integralPowerBasis_gen identify the corresponding Lean generator.",
+      "hypotheses": "The degree formula in §4.1 uses r≥1. A prime p with p≠2 is odd. The positivity of 2^r and p gives NeZero n, and the algebraic root generates a finite extension.",
+      "nonvacuity": "For each allowed n, the usual ℚ(ζₙ) instantiates these parameters. In particular ℚ(ζ₁₂) admits the pair in (iii) with u=5 and v=7.",
+      "quantifiers": "Every positive exponent r, odd prime p, and primitive n-th root in a cyclotomic number field over ℚ is quantified.",
+      "scope_and_credit": "Manju and Sharma give the general cyclotomic setup and the mixed root order family on page 12. Conjecture 5.1 inherits this family on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bounds exclude reaching n. If the labels are reversed, commutativity makes the two twisted Leibniz laws equivalent and negating the inner multiplier preserves innerness.",
+      "clause": "ordered-distinct-twists",
+      "conclusion": "The images are exactly z^u and z^v in O_K. They supply the difference used both by the source innerness criterion and by the independent proof.",
+      "definitions": "The ℤ-algebra homomorphisms preserve the unit and integer scalars. Their primitive-root images determine them because the root generates the integer ring.",
+      "dependencies": "The description of U(n) and the symmetry argument occur in §4. The fixed Mathlib integral power basis gives extensionality from equality on z.",
+      "hypotheses": "The positive bounds and coprimality encode U(n) from §4. The subsequent equality with positive factorization forces u<v, matching the ordered paper convention.",
+      "nonvacuity": "For n=12 the unit representatives 5 and 7 determine distinct maps by the cyclotomic automorphisms ζ↦ζ^5 and ζ↦ζ^7 restricted to the integers.",
+      "quantifiers": "Every pair of distinct integer-algebra endomorphisms and every tuple of legal representatives is quantified before the derivation.",
+      "scope_and_credit": "The endomorphism data come from Manju and Sharma, §4, page 12, and apply to the mixed root order question in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When e₁≥r and e₂≥1, n divides the positive difference, which is impossible since v−u<n. The boundary e₁=r and e₂=0 lies in (ii).",
+      "clause": "exact-difference-factorization",
+      "conclusion": "The branch inequalities refer to the valuations of the same difference throughout the frozen manuscript and the Lean proposition.",
+      "definitions": "The positive difference is expressed by addition to u. With p odd and m divisible by neither 2 nor p, the exponents are the exact respective valuations.",
+      "dependencies": "The scope follows the explicit factorization in Conjecture 4.1. The proof computes the order of z^(v−u) via the gcd of n and the difference.",
+      "hypotheses": "Both prime powers are positive, so m>0 implies v>u. The coprimality of u and v with the even root order gives an even difference and forces e₁≥1.",
+      "nonvacuity": "For n=12 and (u,v)=(5,7), the difference is 2 and gives e₁=1, e₂=0 and m=1. Each legal difference has a triple by prime factorization.",
+      "quantifiers": "The preceding natural-number binders quantify e₁, e₂ and m. The factorization hypotheses select exactly the triple for each ordered pair.",
+      "scope_and_credit": "Manju and Sharma specify the sign convention and exact cofactor hypotheses in Conjecture 4.1, page 12, before invoking them in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law at x=y=1 yields D(1)=0 because both twists preserve 1. There is no added condition on the generator value.",
+      "clause": "twisted-leibniz-law",
+      "conclusion": "A map qualifies precisely when it has the paper's twisted Leibniz law. Its coordinates on ζ lie in the full integral power basis by its codomain.",
+      "definitions": "The two summands are D(x)τ(y) and σ(x)D(y), retaining the placements of σ and τ in Definition 2.1.",
+      "dependencies": "Definition 2.1 and Remark 2.4 give the law and unit convention. Corollary 3.7 describes the cyclotomic construction through generator values.",
+      "hypotheses": "The ring is O_K with its integer algebra structure. Linearity includes additivity and preservation of multiplication by integer scalars.",
+      "nonvacuity": "The zero map satisfies the law, as does x↦τ(x)−σ(x) by expansion. For distinct twists this latter map is a nonzero inner derivation.",
+      "quantifiers": "The target ranges over all ℤ-linear maps O_K→O_K and the predicate imposes the equation on every ordered pair x,y in O_K.",
+      "scope_and_credit": "The definition is the specialization of Manju and Sharma's Definition 2.1 to R=ℤ and A=B=O_K, as used explicitly in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D=0 the witness γ=0 applies. The proof uses the inverse of a unit inside O_K in order to obtain an integral witness even for general D.",
+      "clause": "single-integral-inner-multiplier",
+      "conclusion": "The same multiplier works for every ring element. Expressing each such element in the integral power basis recovers the generator criterion of Lemma 2.12.",
+      "definitions": "The two terms γτ(x) and σ(x)γ use one multiplier and the sign of Definition 2.1. Commutativity also writes the right hand side as γ(τ(x)−σ(x)).",
+      "dependencies": "Definition 2.1 supplies the witness formula and Lemma 2.12 gives the integral power basis criterion. The compatible maps form the inner derivation submodule by Remark 2.4.",
+      "hypotheses": "The multiplier has type O_K, the same ring as the values of the map. Lemma 2.12 tests precisely this integral multiplier on the generator.",
+      "nonvacuity": "With distinct twists, the difference map τ−σ is an example with γ=1, and it takes a nonzero value on the generator.",
+      "quantifiers": "For each eligible D the existential quantifier chooses one γ in O_K before the universal quantifier over x in O_K.",
+      "scope_and_credit": "The formula preserves Manju and Sharma's distinction between innerness on the integer ring and solving an equation after passing to its fraction field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r=1 the first interval is empty and every legal pair has e₂=0 and satisfies (ii). At e₁=r−1, the presence of p in the difference determines whether (i) applies.",
+      "clause": "complement-of-i-and-ii",
+      "conclusion": "The negation of the disjunction is the precise antecedent of (iii), under which the target requires all derivations to be inner.",
+      "definitions": "The disjunction consists of the exact two triples of bounds on page 30. Natural subtraction in r−1 agrees with ordinary subtraction under r≥1.",
+      "dependencies": "Conjecture 5.1(i) and (ii) state these inequalities. The reduction to 1≤e₁<r and e₂=0 uses only the unit residues and the bounded positive difference.",
+      "hypotheses": "The rest of the parameter data force e₁≥1 and exclude simultaneous e₁≥r and e₂≥1. Thus the active branch has 1≤e₁<r and e₂=0.",
+      "nonvacuity": "For n=12 use (u,v)=(1,7) for (i), (1,5) for (ii) and (5,7) for (iii). Their differences give valuations (1,1), (2,0) and (1,0).",
+      "quantifiers": "The definition is applied to every admitted r,e₁,e₂. The implication on line 30 takes its negation, so both printed tests must fail.",
+      "scope_and_credit": "The two tests delimit the clause (iii) stated by Manju and Sharma. The strict inclusion assertions in (i) and (ii) belong to the sibling target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes all possible generator values realized by derivations. A field isomorphism over ℚ transports the integer rings, twists, linear maps and multipliers together.",
+      "clause": "all-derivations-inner",
+      "conclusion": "This is the positive statement of clause (iii), including its full equivalent consequence that the quotient has no nonzero outer derivation class.",
+      "definitions": "Inner derivations form a submodule of all twisted derivations. Every derivation belongs to it exactly when the two modules are equal, equivalently when every quotient class is zero.",
+      "dependencies": "Remark 2.6 explains the quotient equivalence. The proof uses the root order formula, Φ_m(1)=1 for the mixed order m, polynomial divisibility, and commutativity in the two Leibniz expansions.",
+      "hypotheses": "The implication uses only the shared data of Conjecture 4.1 and the complement of (i) and (ii). The determinant values and adjugate tests are not hypotheses in the source.",
+      "nonvacuity": "For n=12 and (u,v)=(5,7), w=ζ² has order six. Since Φ₆(1)=1, the root-image difference is a unit and the asserted conclusion applies to arbitrary D.",
+      "quantifiers": "After every admissible choice of root order, field and twists in the complementary branch, every integer-linear map satisfying the law must have an inner multiplier.",
+      "scope_and_credit": "Manju and Sharma pose (iii) on page 30 and state the equality of modules there. The same assertion appears in 4.2(iii) on page 13 as one conjunct of the full 4.2 target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0bc1e0eb80ffcf481e4fbee9f92e6376748af3dd301637ddd9f7f6de0178d66",
+  "repository": "lean4human/L4H-20261209-065911-3BBC-ManjuSharmaConjecture51OuterDerivationNonexistence",
+  "reviewer_operation": "site-review-oG4h2e5EV_TTaBnlbSTQXw-ufAU4safr32cG6REnnl8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 PDF identifies Manju and Sharma and states clause (iii) on printed page 30 as universal innerness together with equality of the derivation and inner derivation modules. Section 4 and Conjecture 4.1 on page 12 supply the common hypotheses, with the positive difference imposing the order on the residue representatives. Definition 2.1 on page 3 gives the Leibniz formula and the common integral multiplier, and Remark 2.6 on page 4 identifies the vanishing quotient condition. The power basis of the cyclotomic integer ring transports those objects across field presentations and supplies the coordinate column of D(ζ) for every D. The Lean implication preserves all these data and expresses both conclusions through universal innerness. Conjecture 4.2(iii) repeats the same statement on page 13, within a wider registered proposition. The paper labels the assertion a conjecture and gives finite computations for Conjectures 4.1 and 4.2. The complete proof independently derives the unit condition using the exact order of ζ^(v−u) and cyclotomic polynomial evaluation.",
+  "source_digest": "4143328135a04c42568dee7ad0da903e2438bb16cd700f776950945b31df19bc",
+  "target_id": "proposition"
+}
